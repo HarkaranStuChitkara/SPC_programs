@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        return 0;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) {
+            printf(" ");
+        }
+        printf("%d", i);
+        if (i > 1) {
+            for (int g = 1; g <= 2 * i - 3; g++) {
+                printf(" ");
+            }
+            printf("%d", i);
+        }
+        printf("\n");
+    }
+
+    for (int i = n - 1; i >= 1; i--) {
+        for (int s = 1; s <= n - i; s++) {
+            printf(" ");
+        }
+        printf("%d", i);
+        if (i > 1) {
+            for (int g = 1; g <= 2 * i - 3; g++) {
+                printf(" ");
+            }
+            printf("%d", i);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
