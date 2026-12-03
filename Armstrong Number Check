@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int power(int base, int exp) {
+    int result = 1;
+    for (int i = 0; i < exp; i++) {
+        result *= base;
+    }
+    return result;
+}
+
+int main() {
+    int num;
+    if (scanf("%d", &num) != 1 || num < 0) {
+        return 0;
+    }
+
+    int digits = 0;
+    int temp = num;
+    if (temp == 0) {
+        digits = 1;
+    } else {
+        while (temp > 0) {
+            digits++;
+            temp /= 10;
+        }
+    }
+
+    int sum = 0;
+    temp = num;
+    while (temp > 0) {
+        int rem = temp % 10;
+        sum += power(rem, digits);
+        temp /= 10;
+    }
+
+    if (sum == num) {
+        printf("Armstrong Number\n");
+    } else {
+        printf("Not an Armstrong Number\n");
+    }
+
+    return 0;
+}
