@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <limits.h>
+
+int main() {
+    int x;
+    long long sum = 0;
+    int count = 0;
+    int maxVal = INT_MIN;
+
+    while (scanf("%d", &x) == 1 && x != 0) {
+        sum += x;
+        count++;
+        if (count == 1 || x > maxVal) {
+            maxVal = x;
+        }
+    }
+
+    if (count == 0) {
+        printf("0 0 0\n");
+    } else {
+        printf("%lld %d %d\n", sum, count, maxVal);
+    }
+
+    return 0;
+}
