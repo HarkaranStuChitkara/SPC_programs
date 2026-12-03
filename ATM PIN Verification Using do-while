@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int main() {
+    int correctPin = 1234;
+    int pin;
+    int attempts = 0;
+    int maxAttempts = 3;
+
+    do {
+        if (scanf("%d", &pin) != 1) {
+            return 0;
+        }
+        attempts++;
+        if (pin == correctPin) {
+            printf("Access Granted\n");
+            return 0;
+        }
+        if (attempts < maxAttempts) {
+            printf("Incorrect PIN\n");
+        }
+    } while (attempts < maxAttempts);
+
+    printf("Card Blocked\n");
+    return 0;
+}
