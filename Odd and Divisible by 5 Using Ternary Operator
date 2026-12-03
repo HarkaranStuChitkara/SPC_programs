@@ -1,0 +1,15 @@
+  #include <stdio.h>
+
+int main() {
+    int n;
+
+    if (scanf("%d", &n) != 1) {
+        return 0;
+    }
+
+    printf("%s\n", (n % 2 == 0) ? "Even" : "Odd");
+
+    printf("%s\n", (n % 5 == 0) ? "Divisible by 5" : "Not Divisible by 5");
+
+    return 0;
+}
